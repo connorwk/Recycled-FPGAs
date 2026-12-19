@@ -1,0 +1,56 @@
+feature,net,pin,pin_n,bank,io_standard,dir,status,sources,notes
+Clocks,clk_100m,E18,D18,67 (HP),LVDS,in,agreed,chester jyohukuchan oneb1ank quake0day taxi tifer,ref Y2; IO_L11P_T1U_N8_GC_67; 100 MHz system oscillator
+Clocks,sfp_refclk,K7,K6,227 (GTY),-,in,agreed,jyohukuchan oneb1ank quake0day taxi tifer,"ref Y1; MGTREFCLK0P_227; 156.25 MHz, MGTREFCLK0_227"
+Clocks,pcie_refclk,T7,T6,225 (GTY),-,in,agreed,chester jyohukuchan oneb1ank quake0day taxi tifer,"ref edge; MGTREFCLK1P_225; 100 MHz from the PCIe slot, MGTREFCLK1_225"
+LEDs,led[0],B11,,86 (HD),LVCMOS33,out,agreed,chester jyohukuchan oneb1ank quake0day taxi tifer,ref DS6; IO_L12N_AD0N_86; TiferKing GPIO_LED_1
+LEDs,led[1],C11,,86 (HD),LVCMOS33,out,agreed,chester jyohukuchan oneb1ank quake0day taxi tifer,ref DS7; IO_L12P_AD0P_86; TiferKing GPIO_LED_2
+LEDs,led[2],A10,,86 (HD),LVCMOS33,out,agreed,chester jyohukuchan oneb1ank quake0day taxi tifer,ref DS8; IO_L11N_AD1N_86; TiferKing GPIO_LED_3
+LEDs,led[3],B10,,86 (HD),LVCMOS33,out,agreed,chester jyohukuchan oneb1ank quake0day taxi tifer,ref DS9; IO_L11P_AD1P_86; TiferKing GPIO_LED_4
+LEDs,led_r,A13,,87 (HD),LVCMOS33,out,agreed,chester oneb1ank taxi tifer,"ref C1; IO_L11P_AD9P_87; bicolour LED, red"
+LEDs,led_g,A12,,87 (HD),LVCMOS33,out,agreed,chester oneb1ank taxi tifer,"ref C1; IO_L11N_AD9N_87; bicolour LED, green"
+LEDs,led_hb,B9,,86 (HD),LVCMOS33,out,agreed,chester oneb1ank taxi tifer,"ref DS5; IO_L10P_AD2P_86; ""heartbeat"" LED"
+LEDs,sfp_led[0],B12,,87 (HD),LVCMOS33,out,agreed,jyohukuchan oneb1ank quake0day taxi tifer,ref DS3; IO_L10N_AD10N_87; SFP0 activity LED
+LEDs,sfp_led[1],C12,,87 (HD),LVCMOS33,out,agreed,jyohukuchan oneb1ank quake0day taxi tifer,ref DS2; IO_L10P_AD10P_87; SFP1 activity LED
+Button,btn_reset,F12,,87 (HD),LVCMOS33,in,agreed,oneb1ank taxi tifer,"ref SW1; IO_L5N_HDGC_87; push button, active-low (reads 1 when idle, measured)"
+PCIe,pcie_perst_n,A9,,86 (HD),LVCMOS33,in,agreed,chester jyohukuchan oneb1ank quake0day taxi tifer,ref edge; IO_L10N_AD2N_86; PCIe PERST#; T19 (seen in one older list) is wrong
+SFP28,sfp_mod_abs[0],D14,,87 (HD),LVCMOS33,in,agreed,jyohukuchan oneb1ank quake0day taxi tifer,"IO_L8P_HDGC_87; MOD_DEF0, high = module absent (reads 1 with empty cage, measured)"
+SFP28,sfp_mod_abs[1],E11,,86 (HD),LVCMOS33,in,agreed,jyohukuchan oneb1ank quake0day taxi tifer,IO_L7P_HDGC_AD5P_86
+SFP28,sfp_los[0],D13,,87 (HD),LVCMOS33,in,agreed,jyohukuchan oneb1ank quake0day taxi tifer,IO_L8N_HDGC_87; receiver loss of signal
+SFP28,sfp_los[1],E10,,86 (HD),LVCMOS33,in,agreed,jyohukuchan oneb1ank quake0day taxi tifer,IO_L7N_HDGC_AD5N_86
+SFP28,sfp_tx_fault[0],B14,,87 (HD),LVCMOS33,in,agreed,oneb1ank taxi tifer,IO_L12P_AD8P_87
+SFP28,sfp_tx_fault[1],F9,,86 (HD),LVCMOS33,in,agreed,oneb1ank taxi tifer,IO_L6N_HDGC_AD6N_86
+SFP28,sfp_scl[0],C13,,87 (HD),LVCMOS33,inout,agreed,jyohukuchan oneb1ank quake0day taxi tifer,IO_L9N_AD11N_87; SFP0 module I2C (A0h/A2h)
+SFP28,sfp_sda[0],C14,,87 (HD),LVCMOS33,inout,agreed,jyohukuchan oneb1ank quake0day taxi tifer,IO_L9P_AD11P_87
+SFP28,sfp_scl[1],D10,,86 (HD),LVCMOS33,inout,agreed,oneb1ank taxi tifer,IO_L8N_HDGC_AD4N_86; SFP1 module I2C (A0h/A2h)
+SFP28,sfp_sda[1],D11,,86 (HD),LVCMOS33,inout,agreed,jyohukuchan oneb1ank quake0day taxi tifer,IO_L8P_HDGC_AD4P_86
+I2C,smb_scl,G9,,86 (HD),LVCMOS33,inout,agreed,oneb1ank taxi tifer,"IO_L5N_HDGC_AD7N_86; PCIe-edge SMBus: U4 PCA9535 @0x20, U10 24C64 ""SYS_FRU"" @0x50 (per Taxi)"
+I2C,smb_sda,G10,,86 (HD),LVCMOS33,inout,agreed,oneb1ank taxi tifer,IO_L5P_HDGC_AD7P_86
+I2C,i2c_scl,J14,,87 (HD),LVCMOS33,inout,agreed,jyohukuchan oneb1ank quake0day taxi tifer,"IO_L4N_AD12N_87; local I2C: U12 24C64 ""FPGA_FRU"" @0x51 (per Taxi)"
+I2C,i2c_sda,J15,,87 (HD),LVCMOS33,inout,agreed,jyohukuchan oneb1ank quake0day taxi tifer,IO_L4P_AD12P_87
+GPIO header J5,gpio[0],A14,,87 (HD),LVCMOS33,inout,unverified,taxi(commented) oneb1ank(commented),"ref J5.3,4; IO_L12N_AD8N_87; J5 header; untested"
+GPIO header J5,gpio[1],E12,,87 (HD),LVCMOS33,inout,unverified,taxi(commented) oneb1ank(commented),"ref J5.5,6; IO_L7N_HDGC_87"
+GPIO header J5,gpio[2],E13,,87 (HD),LVCMOS33,inout,unverified,taxi(commented) oneb1ank(commented),"ref J5.7,8; IO_L7P_HDGC_87"
+GPIO header J5,gpio[3],F10,,86 (HD),LVCMOS33,inout,unverified,taxi(commented) oneb1ank(commented),"ref J5.9,10; IO_L6P_HDGC_AD6P_86"
+GPIO header J5,gpio[4],C9,,86 (HD),LVCMOS33,inout,unverified,taxi(commented) oneb1ank(commented),"ref J5.11,12; IO_L9N_AD3N_86"
+GPIO header J5,gpio[5],D9,,86 (HD),LVCMOS33,inout,unverified,taxi(commented) oneb1ank(commented),"ref J5.13,14; IO_L9P_AD3P_86"
+1-Wire,onewire,A15,,67 (HP),LVCMOS18,inout,unverified,taxi(commented) oneb1ank(commented),"ref U3; IO_L17N_T2U_N9_AD10N_67; DS28E15 secure authenticator. HP bank 67, so LVCMOS33 (as in Taxi) is impossible; standard unverified"
+SFP28,sfp_rx[0],A4,A3,227 (GTY),-,in,agreed,jyohukuchan oneb1ank quake0day taxi tifer,MGTYRXP3_227; GTYE4_CHANNEL_X0Y15
+SFP28,sfp_rx[1],B2,B1,227 (GTY),-,in,agreed,jyohukuchan oneb1ank quake0day taxi tifer,MGTYRXP2_227; GTYE4_CHANNEL_X0Y14
+SFP28,sfp_tx[0],B7,B6,227 (GTY),-,out,agreed,jyohukuchan oneb1ank quake0day taxi tifer,MGTYTXP3_227; GTYE4_CHANNEL_X0Y15
+SFP28,sfp_tx[1],D7,D6,227 (GTY),-,out,agreed,jyohukuchan oneb1ank quake0day taxi tifer,MGTYTXP2_227; GTYE4_CHANNEL_X0Y14
+PCIe,pcie_rx[0],P2,P1,225 (GTY),-,in,agreed,chester jyohukuchan oneb1ank quake0day taxi tifer,ref edge; MGTYRXP3_225; GTYE4_CHANNEL_X0Y7
+PCIe,pcie_tx[0],R5,R4,225 (GTY),-,out,agreed,jyohukuchan oneb1ank quake0day taxi tifer,ref edge; MGTYTXP3_225; GTYE4_CHANNEL_X0Y7
+PCIe,pcie_rx[1],T2,T1,225 (GTY),-,in,agreed,chester jyohukuchan oneb1ank quake0day taxi tifer,ref edge; MGTYRXP2_225; GTYE4_CHANNEL_X0Y6
+PCIe,pcie_tx[1],U5,U4,225 (GTY),-,out,agreed,jyohukuchan oneb1ank quake0day taxi tifer,ref edge; MGTYTXP2_225; GTYE4_CHANNEL_X0Y6
+PCIe,pcie_rx[2],V2,V1,225 (GTY),-,in,agreed,chester jyohukuchan oneb1ank quake0day taxi tifer,ref edge; MGTYRXP1_225; GTYE4_CHANNEL_X0Y5
+PCIe,pcie_tx[2],W5,W4,225 (GTY),-,out,agreed,jyohukuchan oneb1ank quake0day taxi tifer,ref edge; MGTYTXP1_225; GTYE4_CHANNEL_X0Y5
+PCIe,pcie_rx[3],Y2,Y1,225 (GTY),-,in,agreed,chester jyohukuchan oneb1ank quake0day taxi tifer,ref edge; MGTYRXP0_225; GTYE4_CHANNEL_X0Y4
+PCIe,pcie_tx[3],AA5,AA4,225 (GTY),-,out,agreed,jyohukuchan oneb1ank quake0day taxi tifer,ref edge; MGTYTXP0_225; GTYE4_CHANNEL_X0Y4
+PCIe,pcie_rx[4],AB2,AB1,224 (GTY),-,in,agreed,chester jyohukuchan oneb1ank quake0day taxi tifer,ref edge; MGTYRXP3_224; GTYE4_CHANNEL_X0Y3
+PCIe,pcie_tx[4],AC5,AC4,224 (GTY),-,out,agreed,jyohukuchan oneb1ank quake0day taxi tifer,ref edge; MGTYTXP3_224; GTYE4_CHANNEL_X0Y3
+PCIe,pcie_rx[5],AD2,AD1,224 (GTY),-,in,agreed,chester jyohukuchan oneb1ank quake0day taxi tifer,ref edge; MGTYRXP2_224; GTYE4_CHANNEL_X0Y2
+PCIe,pcie_tx[5],AD7,AD6,224 (GTY),-,out,agreed,jyohukuchan oneb1ank quake0day taxi tifer,ref edge; MGTYTXP2_224; GTYE4_CHANNEL_X0Y2
+PCIe,pcie_rx[6],AE4,AE3,224 (GTY),-,in,agreed,chester jyohukuchan oneb1ank quake0day taxi tifer,ref edge; MGTYRXP1_224; GTYE4_CHANNEL_X0Y1
+PCIe,pcie_tx[6],AE9,AE8,224 (GTY),-,out,agreed,jyohukuchan oneb1ank quake0day taxi tifer,ref edge; MGTYTXP1_224; GTYE4_CHANNEL_X0Y1
+PCIe,pcie_rx[7],AF2,AF1,224 (GTY),-,in,agreed,chester jyohukuchan oneb1ank quake0day taxi tifer,ref edge; MGTYRXP0_224; GTYE4_CHANNEL_X0Y0
+PCIe,pcie_tx[7],AF7,AF6,224 (GTY),-,out,agreed,jyohukuchan oneb1ank quake0day taxi tifer,ref edge; MGTYTXP0_224; GTYE4_CHANNEL_X0Y0
